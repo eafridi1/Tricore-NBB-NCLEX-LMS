@@ -101,7 +101,8 @@ async def _seed_question(
 # ── GET /videos/{video_id} ────────────────────────────────────────────────────
 
 async def test_get_video_returns_stream_url_and_progress(
-    client: AsyncClient, db: AsyncSession, student_user, student_token: str
+    client: AsyncClient, db: AsyncSession, student_user, student_token: str,
+    active_subscription
 ):
     cat = await _seed_category(db, "GetVideoCat")
     video = await _seed_video(db, cat.id)
@@ -119,7 +120,8 @@ async def test_get_video_returns_stream_url_and_progress(
 
 
 async def test_get_video_shows_saved_progress(
-    client: AsyncClient, db: AsyncSession, student_user, student_token: str
+    client: AsyncClient, db: AsyncSession, student_user, student_token: str,
+    active_subscription
 ):
     cat = await _seed_category(db, "ProgressVideoCat")
     video = await _seed_video(db, cat.id)
@@ -140,7 +142,7 @@ async def test_get_video_shows_saved_progress(
 
 
 async def test_get_video_unpublished_student_gets_404(
-    client: AsyncClient, db: AsyncSession, student_token: str
+    client: AsyncClient, db: AsyncSession, student_token: str, active_subscription
 ):
     cat = await _seed_category(db, "UnpubVideoCat")
     video = await _seed_video(db, cat.id, is_published=False)
@@ -165,7 +167,9 @@ async def test_get_video_unpublished_admin_can_see(
     assert resp.status_code == 200
 
 
-async def test_get_video_not_found(client: AsyncClient, student_token: str):
+async def test_get_video_not_found(
+    client: AsyncClient, student_token: str, active_subscription
+):
     resp = await client.get("/videos/99999", headers=auth_headers(student_token))
     assert resp.status_code == 404
 

@@ -74,7 +74,7 @@ class RegisterResponse(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr = Field(..., example="sarah@example.com")
+    email: EmailStr = Field(..., json_schema_extra={"example": "sarah@example.com"})
     password: SecretStr
 
     model_config = {
@@ -113,8 +113,8 @@ class TwoFAVerifyRequest(BaseModel):
     # cross-account guessing) but is a bigger behavior change than your
     # contract currently describes. Going with `email` here to match the
     # contract's spirit and your frontend code as-is; flagging the tradeoff.
-    email: EmailStr = Field(..., example="sarah@example.com")
-    otp: str = Field(..., min_length=6, max_length=6, example="482910")
+    email: EmailStr = Field(..., json_schema_extra={"example": "sarah@example.com"})
+    otp: str = Field(..., min_length=6, max_length=6, json_schema_extra={"example": "482910"})
 
 
 class TokenResponse(BaseModel):
@@ -128,7 +128,7 @@ class RefreshResponse(BaseModel):
 
 
 class VerifyEmailRequest(BaseModel):
-    token: str = Field(..., example="a3f9c2...")
+    token: str = Field(..., json_schema_extra={"example": "a3f9c2..."})
 
 
 class ResendVerificationRequest(BaseModel):
@@ -140,7 +140,7 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(BaseModel):
-    token: str = Field(..., example="reset_token_hex...")
+    token: str = Field(..., json_schema_extra={"example": "reset_token_hex..."})
     new_password: StrongPassword
 
 

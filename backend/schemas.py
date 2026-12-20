@@ -23,8 +23,8 @@ class RegisterResponse(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr = Field(..., example="sarah@example.com")
-    password: str = Field(..., example="Secret123")
+    email: EmailStr = Field(..., json_schema_extra={"example": "sarah@example.com"})
+    password: str = Field(..., json_schema_extra={"example": "Secret123"})
 
 
 class LoginStep1Response(BaseModel):
@@ -35,7 +35,7 @@ class LoginStep1Response(BaseModel):
 
 class TwoFAVerifyRequest(BaseModel):
     """Step 2 of login — submit the OTP from email."""
-    otp: str = Field(..., min_length=6, max_length=6, example="482910")
+    otp: str = Field(..., min_length=6, max_length=6, json_schema_extra={"example": "482910"})
 
 
 class TokenResponse(BaseModel):
@@ -50,7 +50,7 @@ class RefreshResponse(BaseModel):
 
 
 class VerifyEmailRequest(BaseModel):
-    token: str = Field(..., example="a3f9c2...")
+    token: str = Field(..., json_schema_extra={"example": "a3f9c2..."})
 
 
 class ResendVerificationRequest(BaseModel):
@@ -62,8 +62,8 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(BaseModel):
-    token: str = Field(..., example="reset_token_hex...")
-    new_password: str = Field(..., min_length=8, example="NewSecret456")
+    token: str = Field(..., json_schema_extra={"example": "reset_token_hex..."})
+    new_password: str = Field(..., min_length=8, json_schema_extra={"example": "NewSecret456"})
 
 
 class MessageResponse(BaseModel):

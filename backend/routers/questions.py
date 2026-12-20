@@ -31,7 +31,7 @@ router = APIRouter()
 # Copied verbatim from contract.py SECTION 6.
 
 class QuestionOption(BaseModel):
-    text: str = Field(..., example="Administer oxygen immediately")
+    text: str = Field(..., json_schema_extra={"example": "Administer oxygen immediately"})
 
 
 class QuestionOut(BaseModel):
@@ -64,13 +64,13 @@ class QuestionListResponse(BaseModel):
 
 
 class QuestionCreateRequest(BaseModel):
-    stem: str = Field(..., example="A nurse is caring for a patient...")
+    stem: str = Field(..., json_schema_extra={"example": "A nurse is caring for a patient..."})
     options: list[QuestionOption] = Field(..., min_length=4, max_length=4)
-    correct_answer: int = Field(..., ge=0, le=3, example=1)
-    rationale: str = Field(..., example="Option B is correct because...")
-    category_id: int = Field(..., example=1)
-    nclex_domain: str = Field(..., example="Safe and Effective Care Environment")
-    difficulty: Difficulty = Field(..., example=Difficulty.medium)
+    correct_answer: int = Field(..., ge=0, le=3, json_schema_extra={"example": 1})
+    rationale: str = Field(..., json_schema_extra={"example": "Option B is correct because..."})
+    category_id: int = Field(..., json_schema_extra={"example": 1})
+    nclex_domain: str = Field(..., json_schema_extra={"example": "Safe and Effective Care Environment"})
+    difficulty: Difficulty = Field(..., json_schema_extra={"example": Difficulty.medium})
 
 
 class QuestionUpdateRequest(BaseModel):

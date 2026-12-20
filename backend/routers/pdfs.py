@@ -88,7 +88,7 @@ class PDFListResponse(BaseModel):
 
 
 class PDFCreateRequest(BaseModel):
-    title: str = Field(..., example="Cardiovascular Pharmacology Notes")
+    title: str = Field(..., json_schema_extra={"example": "Cardiovascular Pharmacology Notes"})
     description: Optional[str] = None
     category_id: int
     storage_url: str

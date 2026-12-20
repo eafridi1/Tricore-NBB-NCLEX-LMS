@@ -68,7 +68,7 @@ class VideoListResponse(BaseModel):
 
 
 class VideoCreateRequest(BaseModel):
-    title: str = Field(..., example="Cardiovascular Assessment")
+    title: str = Field(..., json_schema_extra={"example": "Cardiovascular Assessment"})
     description: Optional[str] = None
     category_id: int
     storage_url: str = Field(..., description="Object storage path (not a public URL)")
@@ -98,7 +98,7 @@ class VideoUpdateRequest(BaseModel):
 
 
 class VideoProgressRequest(BaseModel):
-    percent_watched: float = Field(..., ge=0.0, le=100.0, example=45.5)
+    percent_watched: float = Field(..., ge=0.0, le=100.0, json_schema_extra={"example": 45.5})
 
 
 class MessageResponse(BaseModel):

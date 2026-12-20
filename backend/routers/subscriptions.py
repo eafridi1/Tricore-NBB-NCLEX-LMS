@@ -42,10 +42,10 @@ class PlanOut(BaseModel):
 
 
 class PlanCreateRequest(BaseModel):
-    name: str = Field(..., example="3-Month Access")
-    price_cents: int = Field(..., example=8999, description="$89.99 = 8999")
+    name: str = Field(..., json_schema_extra={"example": "3-Month Access"})
+    price_cents: int = Field(..., json_schema_extra={"example": 8999}, description="$89.99 = 8999")
     currency: str = Field("USD", max_length=3)
-    duration_days: int = Field(..., example=90)
+    duration_days: int = Field(..., json_schema_extra={"example": 90})
     description: Optional[str] = None
 
 

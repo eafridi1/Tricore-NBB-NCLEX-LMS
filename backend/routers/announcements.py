@@ -54,8 +54,8 @@ class AnnouncementListResponse(BaseModel):
 
 
 class AnnouncementCreateRequest(BaseModel):
-    title: str = Field(..., example="Platform Maintenance – June 22")
-    body: str = Field(..., example="The platform will be unavailable for 2 hours...")
+    title: str = Field(..., json_schema_extra={"example": "Platform Maintenance – June 22"})
+    body: str = Field(..., json_schema_extra={"example": "The platform will be unavailable for 2 hours..."})
     is_published: bool = False
 
 

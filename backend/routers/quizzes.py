@@ -39,7 +39,7 @@ class QuizStartRequest(BaseModel):
     question_count: int = Field(25, ge=5, le=100)
     timed: bool = Field(False)
     time_limit_secs: Optional[int] = Field(
-        None, example=2700, description="Required if timed=true. 2700=45min"
+        None, json_schema_extra={"example": 2700}, description="Required if timed=true. 2700=45min"
     )
 
 
@@ -93,8 +93,8 @@ class QuizQuestionResponse(BaseModel):
 
 
 class AnswerRequest(BaseModel):
-    question_id: int = Field(..., example=42)
-    chosen_index: int = Field(..., ge=0, le=3, example=1)
+    question_id: int = Field(..., json_schema_extra={"example": 42})
+    chosen_index: int = Field(..., ge=0, le=3, json_schema_extra={"example": 1})
 
 
 class AnswerResponse(BaseModel):

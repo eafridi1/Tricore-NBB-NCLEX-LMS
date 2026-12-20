@@ -35,7 +35,7 @@ WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
 
 # ── Schemas (from contract) ───────────────────────────────────────────────────
 class StripeCheckoutRequest(BaseModel):
-    plan_id: int = Field(..., example=1)
+    plan_id: int = Field(..., json_schema_extra={"example": 1})
 
 
 class StripeCheckoutResponse(BaseModel):

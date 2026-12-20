@@ -103,8 +103,8 @@ class IPWhitelistEntry(BaseModel):
 
 
 class IPWhitelistCreateRequest(BaseModel):
-    ip_cidr: str = Field(..., example="203.0.113.0/24")
-    label: Optional[str] = Field(None, example="Office Islamabad")
+    ip_cidr: str = Field(..., json_schema_extra={"example": "203.0.113.0/24"})
+    label: Optional[str] = Field(None, json_schema_extra={"example": "Office Islamabad"})
 
 
 class MessageResponse(BaseModel):

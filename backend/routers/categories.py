@@ -39,7 +39,7 @@ class CategoryOut(BaseModel):
 
 
 class CategoryCreateRequest(BaseModel):
-    name: str = Field(..., example="Cardiovascular")
+    name: str = Field(..., json_schema_extra={"example": "Cardiovascular"})
     description: Optional[str] = None
     sort_order: int = 0
 
